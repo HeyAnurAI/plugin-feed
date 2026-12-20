@@ -17,8 +17,8 @@ A plugin taken out of `plugins.json` leaves the feed at the next release; `check
 
 Needs: `gh` signed in (the releases are private), the signing key (Keychain `anur-plugin-signing`, else `~/.anur-release/plugin-signing.pem`), and the `aws-anur` profile to release.
 
-| Plugin | Repo                                                                                         |
-| ------ | -------------------------------------------------------------------------------------------- |
-| Git    | HeyAnurAI/git-plugin                                                                         |
-| Linear | HeyAnurAI/linear-plugin                                                                      |
-| Video  | HeyAnurAI/video-plugin (released, not in the feed yet: its kit can't reach a customer's Mac) |
+| Plugin | Repo                              |
+| ------ | --------------------------------- |
+| Git    | HeyAnurAI/git-plugin              |
+| Linear | HeyAnurAI/linear-plugin           |
+| Video  | HeyAnurAI/video-plugin (Mac only) |
