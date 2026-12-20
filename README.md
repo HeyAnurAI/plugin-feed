@@ -7,7 +7,7 @@ The app checks that signature, so it installs nothing anyone else wrote.
 ## Ship a plugin
 
 1. In the plugin's repo: bump `version` in `manifest.json` and merge to main. Its Actions test it and make the GitHub release.
-2. Within 30 minutes a PR here, "Ship <id> <version>", names that version in `plugins.json` (`.github/workflows/bump.yml`).
+2. Within half an hour a PR here, "Ship <id> <version>", names that version in `plugins.json` (`.github/workflows/bump.yml`).
 3. Merge it. That signs and publishes the feed (`.github/workflows/publish.yml`): only what's newer than the live feed goes up.
 
 By hand, from a clean, pushed main: `pnpm release`. `node scripts/bump.mjs --dry` says what PRs it would open.

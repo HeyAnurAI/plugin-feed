@@ -1,9 +1,10 @@
-# Every 30 minutes: a PR here for each plugin in plugins.json that has a newer
-# GitHub release. Merging that PR is what ships it (publish.yml).
+# Twice an hour: a PR here for each plugin in plugins.json that has a newer
+# GitHub release. Merging that PR is what ships it (publish.yml). Off the hour
+# and half-hour, when GitHub, busiest, delays or drops scheduled runs.
 name: Bump
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
