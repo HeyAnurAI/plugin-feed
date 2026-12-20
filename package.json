@@ -1,0 +1,11 @@
+{
+  "name": "plugin-feed",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "feed": "node scripts/feed.mjs feed",
+    "check": "node scripts/feed.mjs check",
+    "release": "node scripts/feed.mjs release"
+  }
+}
