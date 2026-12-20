@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 26
+          # Nothing to install: the scripts use Node, gh and the AWS CLI only.
+          package-manager-cache: false
       - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::516737685507:role/plugin-feed-publish
