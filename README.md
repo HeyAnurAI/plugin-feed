@@ -6,7 +6,7 @@ The app checks that signature, so it installs nothing anyone else wrote.
 
 ## Ship a plugin
 
-1. In the plugin's repo: bump `version` in `manifest.json`, push to main, `pnpm release` (tests, builds, GitHub release).
+1. In the plugin's repo: bump `version` in `manifest.json` and merge to main. GitHub Actions tests it and makes the GitHub release; by hand, `pnpm release`.
 2. Here: change its version in `plugins.json`, commit and push to main.
 3. `pnpm release` from main: publishes only what's newer than the live feed.
 
