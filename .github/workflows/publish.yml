@@ -1,0 +1,29 @@
+# On a merge to main: signs the feed with Anur's plugin key (this repo's secret)
+# and uploads what's newer than the live feed, as plugin-feed-publish, the AWS
+# role only this repo's main can take. A version whose file changed stops it.
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths: ["plugins.json", "scripts/feed.mjs", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::516737685507:role/plugin-feed-publish
+          aws-region: us-east-1
+      - run: node scripts/feed.mjs release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN_SIGNING_KEY: ${{ secrets.PLUGIN_SIGNING_KEY }}

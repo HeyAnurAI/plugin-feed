@@ -8,8 +8,8 @@
  *   pnpm check          what a publish would ship; fails on a version whose file changed
  *   pnpm release        build, sign and upload the plugins newer than the live feed, from main
  *
- * The private key is read from the macOS Keychain (service "anur-plugin-signing"),
- * else from ~/.anur-release/plugin-signing.pem. `gh` must be signed in, for the releases.
+ * The private key is PLUGIN_SIGNING_KEY in GitHub Actions (this repo's secret); on a Mac,
+ * the macOS Keychain (service "anur-plugin-signing"), else ~/.anur-release/plugin-signing.pem.
  */
 import { execFileSync } from "node:child_process";
 import { createHash, createPrivateKey, sign } from "node:crypto";
@@ -27,10 +27,13 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const BUCKET = "anur-releases";
 const DISTRIBUTION = "EVKBSGJARHF1U";
-const AWS = { ...process.env, AWS_PROFILE: "aws-anur" };
+// In GitHub Actions the AWS role's credentials are already in the environment; on a Mac, the profile.
+const AWS = process.env.GITHUB_ACTIONS ? process.env : { ...process.env, AWS_PROFILE: "aws-anur" };
 const SITE = "https://apps.heyanur.ai/plugins/";
 
 function privateKey() {
+  // In GitHub Actions: the repo's secret, the key's PEM text.
+  if (process.env.PLUGIN_SIGNING_KEY) return createPrivateKey(process.env.PLUGIN_SIGNING_KEY);
   try {
     const pem = execFileSync(
       "security",
